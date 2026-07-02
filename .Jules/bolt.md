@@ -1,1 +1,4 @@
 ## 2026-06-29 - Replace fs.readFileSync with fs.promises.readFile\n**Learning:** Replaced synchronous fs.readFileSync with asynchronous fs.promises.readFile in an async test context to avoid blocking the event loop and improve performance.\n**Action:** Always favor async I/O in async contexts for test code and actual implementations.
+## 2024-07-02 - O(1) map lookups inside active tab IntersectionObserver
+**Learning:** Looping through all nav elements inside an observer trigger is an expensive operation since it happens on scroll and reading `href` causes unnecessary browser DOM access. Creating a map from section ID to its corresponding nav link beforehand allows O(1) lookups and significantly reduces the per-trigger cost.
+**Action:** Always prefer caching DOM elements in a map if you are going to look them up repetitively, especially inside event loops and scroll/intersection observers.
