@@ -59,15 +59,18 @@ const activeObs = new IntersectionObserver(entries => {
     }
   }
   if (top && top.id !== currentActiveId) {
+    // Bolt Optimization: O(1) DOM updates for active nav links
+    // First time? Clear any hardcoded active classes from HTML
+    if (!currentActiveId) {
+      navMap.forEach(link => link.classList.remove('active'));
+    } else if (navMap.has(currentActiveId)) {
+      navMap.get(currentActiveId).classList.remove('active');
+    }
+
     currentActiveId = top.id;
-    // Bolt Optimization: Only update DOM when active section changes, and reuse existing NodeList
-    navLinks.forEach(a => {
-      if (a.getAttribute('href') === `#${top.id}`) {
-        a.classList.add('active');
-      } else {
-        a.classList.remove('active');
-      }
-    });
+    if (navMap.has(currentActiveId)) {
+      navMap.get(currentActiveId).classList.add('active');
+    }
   }
 }, { rootMargin: '-10% 0px -80% 0px', threshold: 0 });
 sections.forEach(s => activeObs.observe(s));
