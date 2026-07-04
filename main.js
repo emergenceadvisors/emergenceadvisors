@@ -24,6 +24,9 @@ document.addEventListener('click', e => {
   e.preventDefault();
   const offset = window.innerWidth <= 1100 ? 68 : 0;
   window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
+  // Accessibility: restore focus routing broken by e.preventDefault()
+  el.setAttribute('tabindex', '-1');
+  el.focus({ preventScroll: true });
 });
 
 /* active nav via IntersectionObserver */
