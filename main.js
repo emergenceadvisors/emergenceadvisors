@@ -59,15 +59,19 @@ const activeObs = new IntersectionObserver(entries => {
     }
   }
   if (top && top.id !== currentActiveId) {
+    const oldId = currentActiveId;
     currentActiveId = top.id;
-    // Bolt Optimization: Only update DOM when active section changes, and reuse existing NodeList
-    navLinks.forEach(a => {
-      if (a.getAttribute('href') === `#${top.id}`) {
-        a.classList.add('active');
-      } else {
-        a.classList.remove('active');
-      }
-    });
+
+    // Bolt: Use O(1) map lookup instead of O(n) iteration for updating active nav classes
+    if (oldId && navMap.has(oldId)) {
+      navMap.get(oldId).classList.remove('active');
+    } else if (!oldId) {
+      navLinks.forEach(a => a.classList.remove('active'));
+    }
+
+    if (navMap.has(currentActiveId)) {
+      navMap.get(currentActiveId).classList.add('active');
+    }
   }
 }, { rootMargin: '-10% 0px -80% 0px', threshold: 0 });
 sections.forEach(s => activeObs.observe(s));
