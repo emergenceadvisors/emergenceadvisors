@@ -1,0 +1,11 @@
+/*
+  # Security enhancement: Mitigate clickjacking
+  X-Frame-Options: DENY
+  # Security enhancement: Prevent MIME-type sniffing
+  X-Content-Type-Options: nosniff
+  # Security enhancement: Secure referrer information
+  Referrer-Policy: strict-origin-when-cross-origin
+  # Security enhancement: Enforce HTTPS
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  # Security enhancement: Restrict access to sensitive APIs
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
