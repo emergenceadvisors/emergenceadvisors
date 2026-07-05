@@ -99,6 +99,23 @@
 
 /* ─── RESET ─── */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 0;
+  background: var(--gold);
+  color: var(--bg);
+  padding: 12px 24px;
+  z-index: 9999;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.2s ease-in-out;
+}
+.skip-link:focus {
+  top: 0;
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
 :focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
@@ -892,6 +909,7 @@ footer {
 </style>
 </head>
 <body>
+<a href="#main" class="skip-link">Skip to main content</a>
 
 <!-- MOBILE HEADER -->
 <header class="mobile-header">
@@ -954,7 +972,7 @@ footer {
   </aside>
 
   <!-- MAIN -->
-  <main class="main">
+  <main id="main" class="main" tabindex="-1">
 
     <!-- 01 MANDATE -->
     <section id="mandate">
