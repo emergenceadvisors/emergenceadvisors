@@ -5,3 +5,7 @@
 ## 2026-06-25 - Missing Visual Required Indicators on Custom Forms
 **Learning:** Custom forms that use HTML5 `required` attributes often miss visual indicators (like asterisks), which leads to user friction because they cannot distinguish mandatory from optional fields until validation fails.
 **Action:** Always verify that input labels visually communicate requirement status when the `required` attribute is present on the input field.
+
+## 2026-06-25 - Skip-to-content link focus routing
+**Learning:** Custom smooth-scrolling that uses `e.preventDefault()` breaks native browser focus routing for fragment links (like skip-to-content links).
+**Action:** When implementing skip links on pages with custom smooth scroll, explicitly manage focus by setting `tabindex="-1"` and calling `el.focus({ preventScroll: true })` on the target element.
