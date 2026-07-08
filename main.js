@@ -43,6 +43,7 @@ navLinks.forEach(link => {
 });
 const visibleSections = new Set();
 let currentActiveId = null;
+let currentActiveLink = document.querySelector('.sidenav a.active');
 const activeObs = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) visibleSections.add(entry.target);
@@ -60,14 +61,10 @@ const activeObs = new IntersectionObserver(entries => {
   }
   if (top && top.id !== currentActiveId) {
     currentActiveId = top.id;
-    // Bolt Optimization: Only update DOM when active section changes, and reuse existing NodeList
-    navLinks.forEach(a => {
-      if (a.getAttribute('href') === `#${top.id}`) {
-        a.classList.add('active');
-      } else {
-        a.classList.remove('active');
-      }
-    });
+    // Bolt Optimization: Use O(1) Map lookup instead of O(n) NodeList iteration
+    if (currentActiveLink) currentActiveLink.classList.remove('active');
+    currentActiveLink = navMap.get(top.id);
+    if (currentActiveLink) currentActiveLink.classList.add('active');
   }
 }, { rootMargin: '-10% 0px -80% 0px', threshold: 0 });
 sections.forEach(s => activeObs.observe(s));
